@@ -2,6 +2,11 @@ import type { PaperclipPluginManifestV1 } from "@paperclipai/plugin-sdk";
 
 export const pluginId = "matt-mc.investigations";
 export const roles = {
+  evidence: {
+    label: "Evidence",
+    brief: "Collect the evidence the question names from read-only sources. Return each exact query, when it ran, its raw result, and what could not be checked.",
+    configKey: "evidenceAgentId",
+  },
   jira: {
     label: "Jira evidence",
     brief: "Search Jira for authorization or tracking. Return the ticket links, what the records establish, and any search limitations.",
@@ -44,7 +49,7 @@ const issueRoute = {
 const manifest: PaperclipPluginManifestV1 = {
   id: pluginId,
   apiVersion: 1,
-  version: "0.2.1",
+  version: "0.3.0",
   displayName: "Investigations",
   description: "Delegate evidence while one agent owns the investigation.",
   author: "Matt-Mc",
@@ -63,6 +68,7 @@ const manifest: PaperclipPluginManifestV1 = {
         items: { type: "string", format: "uuid" }, minItems: 1, uniqueItems: true,
       },
       leadAgentId: { type: "string", title: "Legacy investigation lead agent ID" },
+      evidenceAgentId: { type: "string", title: "Read-only evidence collector agent ID" },
       jiraAgentId: { type: "string", title: "Jira specialist agent ID" },
       identityAgentId: { type: "string", title: "Identity specialist agent ID" },
       reviewerAgentId: { type: "string", title: "Closure reviewer agent ID" },

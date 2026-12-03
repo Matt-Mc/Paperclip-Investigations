@@ -51,12 +51,12 @@ Confirm that `matt-mc.investigations` reports `ready` before adding company conf
 
 ## Configure an investigation
 
-- Set `leadAgentIds`, `jiraAgentId`, and `reviewerAgentId` to agents in the company. Add `identityAgentId` to offer identity or session evidence.
+- Set `leadAgentIds`, `jiraAgentId`, and `reviewerAgentId` to agents in the company. Add `evidenceAgentId` to offer a read-only evidence collector for any source, and `identityAgentId` to offer identity or session evidence.
 - Set `pilotIssueId` to the UUID of a single task to limit the plugin to that investigation. Assign the task to one of the approved leads.
 - Add the reviewer through the task's **Reviewers** field when closure needs a sign-off. The seed test configures one explicitly. Production asset tiers are managed by whoever assigns the review.
 - Attach the [Investigation skill](skills/investigation/SKILL.md) to the lead and reviewer. Give each specialist only the read access it needs to answer its evidence requests.
 
-The lead can request evidence with `matt-mc.investigations:delegate_evidence`. Pass `issueId`, `role` (`jira` or `identity`), a stable `requestKey`, the `question`, and `required`. Required child tasks block closure while their evidence is outstanding. For adapters using HTTP, the same inputs are accepted at `POST /api/plugins/matt-mc.investigations/api/issues/{issueId}/evidence` with the lead's current run credentials and `X-Paperclip-Run-Id`.
+The lead can request evidence with `matt-mc.investigations:delegate_evidence`. Pass `issueId`, `role` (`evidence`, `jira` or `identity`), a stable `requestKey`, the `question`, and `required`. Required child tasks block closure while their evidence is outstanding. For adapters using HTTP, the same inputs are accepted at `POST /api/plugins/matt-mc.investigations/api/issues/{issueId}/evidence` with the lead's current run credentials and `X-Paperclip-Run-Id`.
 
 For human escalation, save the proposed message as a Paperclip document on the task. The plugin has no Slack connector.
 
