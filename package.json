@@ -1,6 +1,6 @@
 {
   "name": "@matt-mc/paperclip-investigations",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "Delegate evidence while one Paperclip agent owns the investigation.",
